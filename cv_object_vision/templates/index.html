@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAI Object Detect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="interface">
+        <header>
+            <h1>VISION <span class="highlight">AI</span></h1>
+            <div class="status-badge">LIVE FEED</div>
+        </header>
+        
+        <div class="viewport-container">
+            <div class="scanner-line"></div>
+            <img src="{{ url_for('video_feed') }}" alt="Video Stream" class="video-feed">
+            <div class="overlay-ui">
+                <div class="corner top-left"></div>
+                <div class="corner top-right"></div>
+                <div class="corner bottom-left"></div>
+                <div class="corner bottom-right"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <p>Real-time Object Detection Module active.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+:root {
+    --bg-color: #121212;
+    --primary: #9d4edd;
+    --secondary: #e0aaff;
+    --text: #ffffff;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: radial-gradient(circle at 50% 10%, #240046, #121212 60%);
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin-top: 5vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+h1 {
+    font-size: 4rem;
+    margin: 0;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #9d4edd, #ff9e00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.input-section {
+    margin-bottom: 2rem;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 15px;
+    color: white;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    resize: none;
+    box-sizing: border-box;
+    transition: border 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+button {
+    background: var(--primary);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.output-section {
+    min-height: 200px;
+}
+
+.typewriter {
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.error { color: #ff5555; }
+.placeholder-text { color: #555; font-style: italic; }
+
+.loading {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: var(--primary);
+    animation: spin 1s ease-in-out infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

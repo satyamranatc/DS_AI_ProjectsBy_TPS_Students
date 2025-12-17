@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroWriter AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Neuro<span class="gradient-text">Writer</span></h1>
+            <p>Unleash the power of Generative AI. Type a prompt, and let the model dream.</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <textarea id="promptInput" placeholder="Once upon a time in a digital universe..."></textarea>
+                <div class="controls">
+                    <label>Length: <input type="number" id="lengthInput" value="100" min="20" max="200"></label>
+                    <button onclick="generateText()" id="genBtn">Generate Text</button>
+                </div>
+            </div>
+
+            <div class="output-section glass">
+                <h3>AI Output</h3>
+                <div id="outputArea" class="typewriter">
+                    <span class="placeholder-text">Generated text will appear here...</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function generateText() {
+            const prompt = document.getElementById('promptInput').value;
+            const length = parseInt(document.getElementById('lengthInput').value);
+            const outputArea = document.getElementById('outputArea');
+            const btn = document.getElementById('genBtn');
+
+            if (!prompt) return;
+
+            btn.disabled = true;
+            btn.textContent = "Dreaming...";
+            outputArea.innerHTML = '<div class="loading"></div>';
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: prompt, max_length: length })
+                });
+                const data = await response.json();
+                
+                if (data.error) {
+                    outputArea.innerHTML = `<span class="error">${data.error}</span>`;
+                } else {
+                    typeWriter(data.text, outputArea);
+                }
+            } catch (error) {
+                console.error(error);
+                outputArea.innerHTML = '<span class="error">Connection failed.</span>';
+            }
+
+            btn.disabled = false;
+            btn.textContent = "Generate Text";
+        }
+
+        function typeWriter(text, element) {
+            element.innerHTML = "";
+            let i = 0;
+            const speed = 15; 
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>

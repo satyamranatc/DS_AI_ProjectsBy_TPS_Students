@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroStock Predictor</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>NeuroStock <span class="accent">AI</span></h1>
+        <p>Neural Network Powered Market Forecaster</p>
+      </header>
+
+      <main>
+        <div class="card glass">
+          <div class="chart-container">
+            <canvas id="stockChart"></canvas>
+          </div>
+          <button onclick="updatePrediction()" class="btn-glow">
+            Run Neural Prediction
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const ctx = document.getElementById("stockChart").getContext("2d");
+      let stockChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: "Predicted Price ($)",
+              data: [],
+              borderColor: "#00f2ff",
+              backgroundColor: "rgba(0, 242, 255, 0.1)",
+              borderWidth: 2,
+              tension: 0.4,
+              pointBackgroundColor: "#fff",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { labels: { color: "#fff" } },
+          },
+          scales: {
+            y: {
+              grid: { color: "rgba(255,255,255,0.1)" },
+              ticks: { color: "#ccc" },
+            },
+            x: {
+              grid: { color: "rgba(255,255,255,0.1)" },
+              ticks: { color: "#ccc" },
+            },
+          },
+        },
+      });
+
+      async function updatePrediction() {
+        const btn = document.querySelector("button");
+        btn.textContent = "Processing Neural Weights...";
+        btn.disabled = true;
+
+        try {
+          const response = await fetch("/predict");
+          const data = await response.json();
+
+          stockChart.data.labels = data.days;
+          stockChart.data.datasets[0].data = data.prices;
+          stockChart.update();
+        } catch (error) {
+          console.error("Prediction failed:", error);
+        }
+
+        btn.textContent = "Run Neural Prediction";
+        btn.disabled = false;
+      }
+
+      // Initial load
+      updatePrediction();
+    </script>
+  </body>
+</html>
